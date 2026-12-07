@@ -78,7 +78,7 @@ export const OCCASIONS = [
   },
   {
     slug: 'birthday-party-farmhouse-noida',
-    photo: '/images/pool-main-night.jpg',
+    photo: '/images/birthday-lawn-setup.jpg',
     short: 'Birthday Parties',
     icon: '🎂',
     card: "Kids' birthdays, adult birthdays and milestone celebrations.",
