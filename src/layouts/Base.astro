@@ -30,10 +30,10 @@ const venueSchema = {
   },
   hasMap: SITE.mapsShare,
   maximumAttendeeCapacity: 200,
-  numberOfRooms: 7,
+  numberOfRooms: 6,
   amenityFeature: [
-    { '@type': 'LocationFeatureSpecification', name: 'Swimming pool', value: true },
-    { '@type': 'LocationFeatureSpecification', name: 'Bedrooms', value: 7 },
+    { '@type': 'LocationFeatureSpecification', name: 'Swimming pools', value: 2 },
+    { '@type': 'LocationFeatureSpecification', name: 'Bedrooms', value: 6 },
     { '@type': 'LocationFeatureSpecification', name: 'Property area', value: '6 bigha' },
   ],
   areaServed: ['Noida', 'Greater Noida', 'Delhi', 'Ghaziabad', 'Faridabad', 'Delhi NCR'],
@@ -110,7 +110,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       <div class="footer-grid">
         <div>
           <h4>LuvKush Farms</h4>
-          <p>{SITE.tagline}. A 6-bigha private farmhouse with a swimming pool, 7 bedrooms and space for up to 200 guests at {SITE.addressShort}.</p>
+          <p>{SITE.tagline}. A 6-bigha private farmhouse with 2 swimming pools, 6 bedrooms and space for up to 200 guests at {SITE.addressShort}.</p>
         </div>
         <div>
           <h4>Celebrations</h4>

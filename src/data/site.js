@@ -20,8 +20,8 @@ export const directions = `https://www.google.com/maps/dir/?api=1&destination=${
 export const HIGHLIGHTS = [
   { value: '6', unit: 'Bigha', label: 'Private farmhouse', text: 'A spacious property with room for many kinds of private celebrations and events.' },
   { value: '200', unit: 'Guests', label: 'Event capacity', text: 'Room for family gatherings, wedding functions, birthdays and private events.' },
-  { value: '7', unit: 'Bedrooms', label: 'Stay on site', text: 'Accommodation for guests and families who want to stay at the property.' },
-  { value: '1', unit: 'Pool', label: 'Swimming pool', text: 'Poolside celebrations and leisure time with friends and family.' },
+  { value: '6', unit: 'Bedrooms', label: 'Stay on site', text: 'Accommodation for guests and families who want to stay at the property.' },
+  { value: '2', unit: 'Pools', label: 'Swimming pools', text: 'Poolside celebrations and leisure time with friends and family.' },
 ];
 
 export const NAV = [
@@ -62,8 +62,8 @@ export const FAQS = [
   { q: 'Where is LuvKush Farms located?', a: 'LuvKush Farms is located at Green Beauty Farms, Sector 135, Noida, Uttar Pradesh.' },
   { q: 'How large is LuvKush Farms?', a: 'LuvKush Farms is spread across approximately 6 bigha.' },
   { q: 'How many guests can the farmhouse accommodate for events?', a: 'The event capacity is up to 200 guests, subject to event arrangements and layout.' },
-  { q: 'Does LuvKush Farms have a swimming pool?', a: 'Yes, LuvKush Farms has a swimming pool.' },
-  { q: 'How many bedrooms are available?', a: 'The farmhouse has 7 bedrooms.' },
+  { q: 'Does LuvKush Farms have a swimming pool?', a: 'Yes, LuvKush Farms has 2 swimming pools.' },
+  { q: 'How many bedrooms are available?', a: 'The farmhouse has 6 bedrooms.' },
   { q: 'Can I book LuvKush Farms for wedding functions?', a: 'Yes, you can enquire about hosting weddings, engagement ceremonies and pre-wedding functions.' },
   { q: 'Can I organise a sangeet ceremony?', a: 'Yes, you can enquire about booking the farmhouse for sangeet celebrations.' },
   { q: 'Is the farmhouse suitable for mehndi and haldi ceremonies?', a: 'Yes, LuvKush Farms welcomes enquiries for mehndi, haldi and other pre-wedding celebrations.' },

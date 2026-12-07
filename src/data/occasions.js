@@ -12,7 +12,7 @@ export const OCCASIONS = [
     h1: 'A Wedding Farmhouse in Noida for Every Function',
     intro: [
       'Every wedding is a collection of beautiful moments. From the excitement of engagement to the joy of mehndi, haldi and sangeet, every function deserves a memorable setting.',
-      'LuvKush Farms offers a spacious private farmhouse in Sector 135, Noida, spread across 6 bigha and suitable for celebrations with up to 200 guests. With 7 bedrooms and a swimming pool, the property offers space for families to celebrate and spend time together.',
+      'LuvKush Farms offers a spacious private farmhouse in Sector 135, Noida, spread across 6 bigha and suitable for celebrations with up to 200 guests. With 6 bedrooms and 2 swimming pools, the property offers space for families to celebrate and spend time together.',
     ],
     listTitle: 'Wedding functions we host',
     items: [
@@ -38,7 +38,7 @@ export const OCCASIONS = [
     h1: 'Mehndi & Haldi Ceremonies in a Private Farmhouse',
     intro: [
       'Mehndi and haldi are among the happiest moments of an Indian wedding. From colourful decorations and traditional rituals to music, laughter and family celebrations, these occasions deserve a beautiful venue.',
-      'LuvKush Farms offers a spacious 6-bigha private farmhouse in Sector 135, Noida, for mehndi and haldi ceremonies. With a swimming pool, 7 bedrooms and capacity for up to 200 guests, the property provides a setting for memorable pre-wedding celebrations.',
+      'LuvKush Farms offers a spacious 6-bigha private farmhouse in Sector 135, Noida, for mehndi and haldi ceremonies. With 2 swimming pools, 6 bedrooms and capacity for up to 200 guests, the property provides a setting for memorable pre-wedding celebrations.',
     ],
     listTitle: 'Perfect for',
     items: [
@@ -63,7 +63,7 @@ export const OCCASIONS = [
     h1: 'Sangeet Nights & Engagement Parties in Noida',
     intro: [
       'A sangeet or engagement celebration is one of the most exciting parts of an Indian wedding. Bring together family and friends for music, dancing, performances and unforgettable memories.',
-      'LuvKush Farms is a private farmhouse in Sector 135, Noida, offering a spacious setting for engagement ceremonies and sangeet celebrations. With 6 bigha of property, 7 bedrooms and a swimming pool, it offers a venue for families planning their special wedding occasions.',
+      'LuvKush Farms is a private farmhouse in Sector 135, Noida, offering a spacious setting for engagement ceremonies and sangeet celebrations. With 6 bigha of property, 6 bedrooms and 2 swimming pools, it offers a venue for families planning their special wedding occasions.',
     ],
     listTitle: 'Perfect for',
     items: [
@@ -87,7 +87,7 @@ export const OCCASIONS = [
     h1: 'A Birthday Party Farmhouse in Noida with a Pool',
     intro: [
       'Birthdays are meant to be celebrated with happiness, laughter and the people who matter most.',
-      'If you are searching for a farmhouse for a birthday party in Noida, LuvKush Farms offers a private venue spread across 6 bigha. With a swimming pool, 7 bedrooms and capacity for up to 200 guests, it is suitable for different types of birthday celebrations.',
+      'If you are searching for a farmhouse for a birthday party in Noida, LuvKush Farms offers a private venue spread across 6 bigha. With 2 swimming pools, 6 bedrooms and capacity for up to 200 guests, it is suitable for different types of birthday celebrations.',
     ],
     listTitle: 'Birthdays we host',
     items: [
@@ -113,7 +113,7 @@ export const OCCASIONS = [
     h1: 'A Private Party Venue in Noida, All to Yourself',
     intro: [
       'Some celebrations are best enjoyed with your own people in a private setting.',
-      'LuvKush Farms offers a spacious 6-bigha farmhouse in Sector 135, Noida, with a swimming pool, 7 bedrooms and capacity for up to 200 guests.',
+      'LuvKush Farms offers a spacious 6-bigha farmhouse in Sector 135, Noida, with 2 swimming pools, 6 bedrooms and capacity for up to 200 guests.',
     ],
     listTitle: 'Occasions we host',
     items: [
@@ -135,14 +135,14 @@ export const OCCASIONS = [
     photo: '/images/suite-lounge.jpg',
     short: 'Family Gatherings',
     icon: '🏡',
-    card: 'Time together in a private farmhouse with 7 bedrooms and a pool.',
+    card: 'Time together in a private farmhouse with 6 bedrooms and 2 pools.',
     title: 'Private Farmhouse for Family Gatherings in Noida | LuvKush Farms',
-    description: 'Looking for a private farmhouse for family gatherings near Delhi NCR? Enjoy 7 bedrooms, a swimming pool and a spacious 6-bigha property at LuvKush Farms, Noida.',
+    description: 'Looking for a private farmhouse for family gatherings near Delhi NCR? Enjoy 6 bedrooms, 2 swimming pools and a spacious 6-bigha property at LuvKush Farms, Noida.',
     eyebrow: 'Family Gatherings & Weekend Stays',
     h1: 'Family Gatherings & Weekend Stays near Delhi NCR',
     intro: [
       'LuvKush Farms offers a private farmhouse setting for families looking to spend time together, celebrate special occasions or enjoy a gathering away from their everyday routine.',
-      'The property features 6 bigha of space, 7 bedrooms, a swimming pool and capacity for up to 200 guests.',
+      'The property features 6 bigha of space, 6 bedrooms, 2 swimming pools and capacity for up to 200 guests.',
     ],
     listTitle: 'Ideal for',
     items: [
