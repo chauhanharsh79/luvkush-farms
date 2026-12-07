@@ -12,6 +12,24 @@ const faqSchema = {
   '@type': 'FAQPage',
   mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
+const SLIDES = [
+  { src: '/images/farmhouse-night-wide.jpg', alt: 'LuvKush Farms lit up at night with the pool lights on' },
+  { src: '/images/pool-main-night.jpg', alt: 'Main swimming pool at LuvKush Farms' },
+  { src: '/images/lawn-gate.jpg', alt: 'Lawn and private entrance at LuvKush Farms' },
+  { src: '/images/banquet-hall-3.jpg', alt: 'Indoor hall with chandeliers' },
+  { src: '/images/farmhouse-lawn.jpg', alt: 'Open lawns of the 6-bigha farmhouse' },
+];
+const HOME_GALLERY = [
+  { src: '/images/pool-main-night.jpg', alt: 'Main swimming pool at night' },
+  { src: '/images/pool-small-night.jpg', alt: 'Second pool beside the lawn' },
+  { src: '/images/lawn-night-lights.jpg', alt: 'Lawn lit up for an evening celebration' },
+  { src: '/images/banquet-hall-lounge.jpg', alt: 'Indoor hall with lounge seating' },
+  { src: '/images/bedroom-rose.jpg', alt: 'Air-conditioned bedroom' },
+  { src: '/images/haldi-backdrop.jpg', alt: 'Haldi ceremony setup on the lawn' },
+  { src: '/images/twin-room.jpg', alt: 'Twin-bed room' },
+  { src: '/images/lawn-gate.jpg', alt: 'Lawn and private entrance' },
+  { src: '/images/farmhouse-night.jpg', alt: 'Farmhouse cottage at night' },
+];
 const why = [
   'Spacious 6-bigha farmhouse',
   'Capacity for up to 200 guests',
@@ -28,16 +46,23 @@ const why = [
   description="Looking for a farmhouse in Noida for weddings, birthday parties, mehndi, sangeet or private events? Discover LuvKush Farms, a 6-bigha private farmhouse with 2 pools and 6 bedrooms in Sector 135, Noida."
   schema={[faqSchema]}
 >
-  <section class="hero has-photo" style="background-image:url('/images/farmhouse-night-wide.jpg')">
-    <div class="container">
+  <section class="slider" aria-label="Photos of LuvKush Farms">
+    {SLIDES.map((s, i) => (
+      <img class={`slide${i === 0 ? ' active' : ''}`} src={s.src} alt={s.alt}
+        loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+    ))}
+    <div class="slider-shade"></div>
+    <div class="container slider-text">
       <span class="eyebrow">Green Beauty Farms · Sector 135 · Noida</span>
-      <h1>Your Private Celebration Destination in Noida</h1>
-      <p class="lead">Celebrate weddings, parties and special occasions in a beautiful private farmhouse. Some occasions deserve more than an ordinary venue. They deserve space, privacy and beautiful memories.</p>
-      <div class="btn-row" style="margin-top:28px">
+      <h1>LuvKush Farms</h1>
+      <p class="slider-tag">Your Private Celebration Destination in Noida</p>
+      <div class="btn-row">
         <a class="btn btn-gold" href="/contact/">Plan Your Celebration</a>
         <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener">💬 Enquire on WhatsApp</a>
-        <a class="btn btn-outline" href="/farmhouse-facilities/">Explore the Farmhouse</a>
       </div>
+    </div>
+    <div class="slider-dots">
+      {SLIDES.map((s, i) => <button type="button" class={i === 0 ? 'on' : ''} aria-label={`Show photo ${i + 1}: ${s.alt}`} data-i={i}></button>)}
     </div>
   </section>
 
@@ -48,18 +73,21 @@ const why = [
   </div>
 
   <section class="section">
-    <div class="container split">
-      <div>
-        <span class="eyebrow">Welcome</span>
-        <h2>Welcome to LuvKush Farms</h2>
-        <hr class="divider" />
-        <p>LuvKush Farms is a spacious 6-bigha private farmhouse at Green Beauty Farms, Sector 135, Noida. With 2 swimming pools, 6 bedrooms and capacity for up to 200 guests, it is a venue for memorable celebrations, from wedding functions and sangeet nights to birthday parties and family gatherings.</p>
-        <p>Bring your family and friends together and celebrate your special occasions in your own private space.</p>
-        <div class="btn-row" style="margin-top:20px">
-          <a class="btn btn-green" href="/about-us/">About LuvKush Farms</a>
-        </div>
+    <div class="container center" style="max-width:820px">
+      <span class="eyebrow">Welcome</span>
+      <h2>Welcome to LuvKush Farms</h2>
+      <hr class="divider" />
+      <p class="lead">Some occasions deserve more than an ordinary venue. They deserve space, privacy and beautiful memories.</p>
+      <p>LuvKush Farms is a spacious 6-bigha private farmhouse at Green Beauty Farms, Sector 135, Noida. With 2 swimming pools, 6 bedrooms and capacity for up to 200 guests, it is a venue for memorable celebrations, from wedding functions and sangeet nights to birthday parties and family gatherings.</p>
+    </div>
+    <div class="container" style="margin-top:36px">
+      <div class="home-gallery">
+        {HOME_GALLERY.map((p) => <a href="/gallery/"><Photo src={p.src} alt={p.alt} /></a>)}
       </div>
-      <Photo src="/images/farmhouse-lawn.jpg" alt="The open lawns and farmhouse at LuvKush Farms, Sector 135 Noida" />
+      <div class="center btn-row" style="margin-top:28px">
+        <a class="btn btn-green" href="/gallery/">View Full Gallery</a>
+        <a class="btn btn-outline" href="/farmhouse-facilities/" style="color:var(--green-700)">Explore the Farmhouse</a>
+      </div>
     </div>
   </section>
 
@@ -126,21 +154,6 @@ const why = [
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="center">
-        <span class="eyebrow">Gallery</span>
-        <h2>Explore the Property</h2>
-        <hr class="divider" />
-      </div>
-      <div class="grid grid-3" style="margin-top:32px">
-        <Photo src="/images/pool-main-night.jpg" alt="Swimming pool lit up at night at LuvKush Farms" />
-        <Photo src="/images/bedroom-rose.jpg" alt="Air-conditioned bedroom at LuvKush Farms" />
-        <Photo src="/images/lawn-night-lights.jpg" alt="Lawn lit up for an evening celebration" />
-      </div>
-      <div class="center" style="margin-top:28px"><a class="btn btn-green" href="/gallery/">View Gallery</a></div>
-    </div>
-  </section>
 
   <MapSection />
 
@@ -157,3 +170,24 @@ const why = [
 
   <CtaBand />
 </Base>
+
+<script>
+  const slides = [...document.querySelectorAll<HTMLImageElement>('.slider .slide')];
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('.slider-dots button')];
+  let cur = 0;
+  let timer: number | undefined;
+  const show = (n: number) => {
+    slides[cur].classList.remove('active'); dots[cur].classList.remove('on');
+    cur = (n + slides.length) % slides.length;
+    slides[cur].classList.add('active'); dots[cur].classList.add('on');
+  };
+  const start = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    clearInterval(timer);
+    timer = window.setInterval(() => show(cur + 1), 5000);
+  };
+  dots.forEach((d) => d.addEventListener('click', () => { show(Number(d.dataset.i)); start(); }));
+  // preload the rest once the first photo is shown
+  window.addEventListener('load', () => slides.forEach((s) => { s.loading = 'eager'; }));
+  start();
+</script>
