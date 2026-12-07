@@ -2,6 +2,7 @@
 export const OCCASIONS = [
   {
     slug: 'wedding-venue-noida',
+    photo: '/images/ceremony-pooja.jpg',
     short: 'Weddings',
     icon: '💍',
     card: 'Weddings, engagement ceremonies and family occasions.',
@@ -27,6 +28,7 @@ export const OCCASIONS = [
   },
   {
     slug: 'mehndi-haldi-ceremony',
+    photo: '/images/haldi-backdrop.jpg',
     short: 'Mehndi & Haldi',
     icon: '🌼',
     card: 'Colourful traditions, family gatherings and festivities.',
@@ -51,6 +53,7 @@ export const OCCASIONS = [
   },
   {
     slug: 'sangeet-engagement-party',
+    photo: '/images/banquet-hall-2.jpg',
     short: 'Sangeet & Engagement',
     icon: '🎶',
     card: 'Music, dance and memorable pre-wedding celebrations.',
@@ -74,6 +77,7 @@ export const OCCASIONS = [
   },
   {
     slug: 'birthday-party-farmhouse-noida',
+    photo: '/images/lawn-night-lights.jpg',
     short: 'Birthday Parties',
     icon: '🎂',
     card: "Kids' birthdays, adult birthdays and milestone celebrations.",
@@ -99,6 +103,7 @@ export const OCCASIONS = [
   },
   {
     slug: 'private-party-venue-noida',
+    photo: '/images/farmhouse-night.jpg',
     short: 'Private Parties',
     icon: '🥂',
     card: 'Anniversaries, reunions, friends’ gatherings and special occasions.',
@@ -127,6 +132,7 @@ export const OCCASIONS = [
   },
   {
     slug: 'family-gatherings',
+    photo: '/images/suite-lounge.jpg',
     short: 'Family Gatherings',
     icon: '🏡',
     card: 'Time together in a private farmhouse with 7 bedrooms and a pool.',
@@ -150,6 +156,7 @@ export const OCCASIONS = [
   },
   {
     slug: 'corporate-events',
+    photo: '/images/banquet-hall.jpg',
     short: 'Corporate Events',
     icon: '🤝',
     card: 'Team gatherings, corporate celebrations and private business events.',

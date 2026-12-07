@@ -21,8 +21,7 @@ const crumbs = {
 };
 ---
 <Base title={o.title} description={o.description} schema={[crumbs]}>
-  <section class="hero page-hero">
-    <div class="hero-pattern"></div>
+  <section class="hero page-hero has-photo" style={`background-image:url('${o.photo}')`}>
     <div class="container">
       <div class="breadcrumbs"><a href="/">Home</a> / {o.eyebrow}</div>
       <span class="eyebrow">{o.eyebrow}</span>
@@ -45,7 +44,7 @@ const crumbs = {
           {o.items.map(([t, d]) => <li><b>{t}</b>{d && <span>{d}</span>}</li>)}
         </ul>
       </div>
-      <Photo alt={`${o.short} at LuvKush Farms`} icon={o.icon} variant="tall" tone="green" />
+      <Photo src={o.photo} alt={`${o.short} at LuvKush Farms, Sector 135 Noida`} variant="tall" />
     </div>
   </section>
 

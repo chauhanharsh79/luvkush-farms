@@ -9,7 +9,7 @@ interface Props {
   schema?: object[];
   ogImage?: string;
 }
-const { title, description, schema = [], ogImage } = Astro.props;
+const { title, description, schema = [], ogImage = '/og-image.jpg' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname;
 

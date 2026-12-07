@@ -5,23 +5,30 @@ import CtaBand from '../components/CtaBand.astro';
 
 // Replace placeholders by adding images to /public/images/ and setting `src`.
 const photos = [
-  { alt: 'Aerial view of the farmhouse', icon: '🌳', tone: 'green' },
-  { alt: 'Swimming pool', icon: '🏊' },
-  { alt: 'Lawns & open spaces', icon: '🌿' },
-  { alt: 'Bedrooms', icon: '🛏️', tone: 'green' },
-  { alt: 'Wedding & event setups', icon: '💍' },
-  { alt: 'Mehndi & haldi decor', icon: '🌼' },
-  { alt: 'Birthday celebrations', icon: '🎂', tone: 'green' },
-  { alt: 'Poolside parties', icon: '🥂' },
-  { alt: 'Evening lighting', icon: '✨' },
+  { src: '/images/farmhouse-night.jpg', alt: 'LuvKush Farms lit up at night' },
+  { src: '/images/farmhouse-lawn.jpg', alt: 'The open lawns and farmhouse' },
+  { src: '/images/lawn-night-lights.jpg', alt: 'Lawn with fairy lights for an evening celebration' },
+  { src: '/images/banquet-hall.jpg', alt: 'Indoor hall with chandeliers' },
+  { src: '/images/banquet-hall-2.jpg', alt: 'Indoor hall at LuvKush Farms' },
+  { src: '/images/haldi-backdrop.jpg', alt: 'Haldi ceremony backdrop on the lawn' },
+  { src: '/images/ceremony-pooja.jpg', alt: 'Traditional ceremony at LuvKush Farms' },
+  { src: '/images/ceremony-hall.jpg', alt: 'Family celebration at LuvKush Farms' },
+  { src: '/images/bedroom-rose.jpg', alt: 'Air-conditioned bedroom' },
+  { src: '/images/bedroom-floral.jpg', alt: 'Bedroom with seating' },
+  { src: '/images/bedroom-grey.jpg', alt: 'Bedroom' },
+  { src: '/images/bedroom-grey-2.jpg', alt: 'Bedroom with seating corner' },
+  { src: '/images/suite-room.jpg', alt: 'Suite with lounge seating' },
+  { src: '/images/suite-lounge.jpg', alt: 'Lounge area' },
+  { src: '/images/suite-lounge-2.jpg', alt: 'Lounge seating' },
+  { src: '/images/courtyard.jpg', alt: 'Courtyard between the cottages' },
+  { src: '/images/entrance-gate.jpg', alt: 'Private entrance gate' },
 ];
 ---
 <Base
   title="Gallery | LuvKush Farms, Sector 135 Noida"
   description="Photos of LuvKush Farms in Sector 135, Noida: the swimming pool, lawns, bedrooms and celebration setups at our 6-bigha private farmhouse."
 >
-  <section class="hero page-hero">
-    <div class="hero-pattern"></div>
+  <section class="hero page-hero has-photo" style="background-image:url('/images/lawn-night-lights.jpg')">
     <div class="container">
       <div class="breadcrumbs"><a href="/">Home</a> / Gallery</div>
       <span class="eyebrow">Gallery</span>
@@ -33,7 +40,7 @@ const photos = [
   <section class="section">
     <div class="container">
       <div class="grid grid-3">
-        {photos.map((p) => <Photo alt={p.alt} icon={p.icon} tone={p.tone as any} src={(p as any).src} />)}
+        {photos.map((p) => <a href={p.src} target="_blank" rel="noopener"><Photo src={p.src} alt={p.alt} /></a>)}
       </div>
     </div>
   </section>
