@@ -3,8 +3,16 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 
-// Replace placeholders by adding images to /public/images/ and setting `src`.
 const photos = [
+  { src: '/images/cottage-main-day.jpg', alt: 'Cottage house and lawns in daylight' },
+  { src: '/images/cottage-two-storey.jpg', alt: 'Two-storey cottage house' },
+  { src: '/images/lawn-wide.jpg', alt: 'Wide open lawns of the 6-bigha property' },
+  { src: '/images/garden-path.jpg', alt: 'Garden path through the farm' },
+  { src: '/images/cottage-deck.jpg', alt: 'Cottage house with deck' },
+  { src: '/images/patio-cottage.jpg', alt: 'Patio overlooking the lawn' },
+  { src: '/images/lawn-garden.jpg', alt: 'Lawn and garden seating area' },
+  { src: '/images/lawn-gate-day.jpg', alt: 'Lawn with one of the three gates' },
+  { src: '/images/cottage-evening.jpg', alt: 'Cottage house lit up in the evening' },
   { src: '/images/farmhouse-night-wide.jpg', alt: 'LuvKush Farms lit up at night' },
   { src: '/images/pool-main-night.jpg', alt: 'Main swimming pool at night' },
   { src: '/images/pool-small-night.jpg', alt: 'Second pool beside the lawn' },
@@ -33,9 +41,9 @@ const photos = [
 ---
 <Base
   title="Gallery | LuvKush Farms, Sector 135 Noida"
-  description="Photos of LuvKush Farms in Sector 135, Noida: the swimming pools, lawns, bedrooms and celebration setups at our 6-bigha private farmhouse."
+  description="Photos of LuvKush Farms in Sector 135, Noida: 2 cottage houses, 2 swimming pools, lawns, bedrooms and celebration setups at our 6-bigha private farmhouse."
 >
-  <section class="hero page-hero has-photo" style="background-image:url('/images/lawn-night-lights.jpg')">
+  <section class="hero page-hero has-photo" style="background-image:url('/images/lawn-wide.jpg')">
     <div class="container">
       <div class="breadcrumbs"><a href="/">Home</a> / Gallery</div>
       <span class="eyebrow">Gallery</span>

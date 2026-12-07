@@ -13,28 +13,32 @@ const faqSchema = {
   mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 const SLIDES = [
+  { src: '/images/cottage-main-day.jpg', alt: 'Cottage house and open lawns at LuvKush Farms' },
   { src: '/images/farmhouse-night-wide.jpg', alt: 'LuvKush Farms lit up at night with the pool lights on' },
+  { src: '/images/cottage-two-storey.jpg', alt: 'Two-storey cottage house overlooking the lawn' },
   { src: '/images/pool-main-night.jpg', alt: 'Main swimming pool at LuvKush Farms' },
-  { src: '/images/lawn-gate.jpg', alt: 'Lawn and private entrance at LuvKush Farms' },
+  { src: '/images/lawn-wide.jpg', alt: 'Wide open lawns of the 6-bigha farmhouse' },
   { src: '/images/banquet-hall-3.jpg', alt: 'Indoor hall with chandeliers' },
-  { src: '/images/farmhouse-lawn.jpg', alt: 'Open lawns of the 6-bigha farmhouse' },
 ];
 const HOME_GALLERY = [
+  { src: '/images/cottage-two-storey.jpg', alt: 'Two-storey cottage house' },
   { src: '/images/pool-main-night.jpg', alt: 'Main swimming pool at night' },
   { src: '/images/pool-small-night.jpg', alt: 'Second pool beside the lawn' },
-  { src: '/images/lawn-night-lights.jpg', alt: 'Lawn lit up for an evening celebration' },
+  { src: '/images/garden-path.jpg', alt: 'Garden path through the farm' },
+  { src: '/images/cottage-evening.jpg', alt: 'Cottage house lit up in the evening' },
   { src: '/images/banquet-hall-lounge.jpg', alt: 'Indoor hall with lounge seating' },
   { src: '/images/bedroom-rose.jpg', alt: 'Air-conditioned bedroom' },
   { src: '/images/haldi-backdrop.jpg', alt: 'Haldi ceremony setup on the lawn' },
-  { src: '/images/twin-room.jpg', alt: 'Twin-bed room' },
-  { src: '/images/lawn-gate.jpg', alt: 'Lawn and private entrance' },
-  { src: '/images/farmhouse-night.jpg', alt: 'Farmhouse cottage at night' },
+  { src: '/images/lawn-night-lights.jpg', alt: 'Lawn lit up for an evening celebration' },
 ];
 const why = [
   'Spacious 6-bigha farmhouse',
   'Capacity for up to 200 guests',
+  '2 cottage houses',
   '6 bedrooms for accommodation',
   '2 swimming pools',
+  'A raised machan with open views',
+  '3 gates and ample parking',
   'Private farmhouse environment',
   'Suitable for many types of celebrations',
   'Located in Sector 135, Noida',
@@ -78,7 +82,7 @@ const why = [
       <h2>Welcome to LuvKush Farms</h2>
       <hr class="divider" />
       <p class="lead">Some occasions deserve more than an ordinary venue. They deserve space, privacy and beautiful memories.</p>
-      <p>LuvKush Farms is a spacious 6-bigha private farmhouse at Green Beauty Farms, Sector 135, Noida. With 2 swimming pools, 6 bedrooms and capacity for up to 200 guests, it is a venue for memorable celebrations, from wedding functions and sangeet nights to birthday parties and family gatherings.</p>
+      <p>LuvKush Farms is a spacious 6-bigha private farmhouse at Green Beauty Farms, Sector 135, Noida. With 2 cottage houses, 2 swimming pools, 6 bedrooms, a machan, 3 gates, ample parking and capacity for up to 200 guests, it is a venue for memorable celebrations, from wedding functions and sangeet nights to birthday parties and family gatherings.</p>
     </div>
     <div class="container" style="margin-top:36px">
       <div class="home-gallery">
