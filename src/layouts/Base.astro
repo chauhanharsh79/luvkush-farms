@@ -29,6 +29,7 @@ const venueSchema = {
     addressRegion: 'Uttar Pradesh',
     addressCountry: 'IN',
   },
+  geo: { '@type': 'GeoCoordinates', latitude: SITE.lat, longitude: SITE.lng },
   hasMap: SITE.mapsShare,
   maximumAttendeeCapacity: 200,
   numberOfRooms: 6,

@@ -9,6 +9,8 @@ export const SITE = {
   addressShort: 'Green Beauty Farms, Sector 135, Noida',
   mapsShare: 'https://share.google/8qbwvbYfIX23kIAzx',
   mapsQuery: 'LuvKush Farms, Green Beauty Farms, Sector 135, Noida',
+  lat: 28.48266,
+  lng: 77.38899,
 };
 
 export const waLink = (text = 'Hi LuvKush Farms, I would like to enquire about booking the farmhouse.') =>
@@ -16,8 +18,8 @@ export const waLink = (text = 'Hi LuvKush Farms, I would like to enquire about b
 
 export const VISIT_MSG = 'Hi LuvKush Farms, I would like to schedule a visit to see the property.';
 
-export const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapsQuery)}&z=15&output=embed`;
-export const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SITE.mapsQuery)}`;
+export const mapEmbed = `https://maps.google.com/maps?q=${SITE.lat},${SITE.lng}&z=16&output=embed`;
+export const directions = `https://www.google.com/maps/dir/?api=1&destination=${SITE.lat},${SITE.lng}`;
 
 export const HIGHLIGHTS = [
   { value: '6', unit: 'Bigha', label: 'Private farmhouse', text: 'A spacious property with room for many kinds of private celebrations and events.' },
