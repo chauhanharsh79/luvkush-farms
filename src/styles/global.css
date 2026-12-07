@@ -110,6 +110,7 @@ p { margin: 0 0 1em; }
 @media (max-width: 980px) {
   .menu-toggle { display: block; }
   .header-cta .btn-call { display: none; }
+  .header-cta .btn-wa-head { padding: 0.55em 0.9em; }
   .nav {
     position: fixed; inset: 72px 0 0 0; background: var(--ivory);
     flex-direction: column; align-items: stretch; padding: 16px 20px 40px; gap: 2px;
