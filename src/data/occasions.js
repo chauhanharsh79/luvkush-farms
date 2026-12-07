@@ -77,7 +77,7 @@ export const OCCASIONS = [
   },
   {
     slug: 'birthday-party-farmhouse-noida',
-    photo: '/images/lawn-night-lights.jpg',
+    photo: '/images/pool-main-night.jpg',
     short: 'Birthday Parties',
     icon: '🎂',
     card: "Kids' birthdays, adult birthdays and milestone celebrations.",
@@ -156,7 +156,7 @@ export const OCCASIONS = [
   },
   {
     slug: 'corporate-events',
-    photo: '/images/banquet-hall.jpg',
+    photo: '/images/banquet-hall-3.jpg',
     short: 'Corporate Events',
     icon: '🤝',
     card: 'Team gatherings, corporate celebrations and private business events.',
