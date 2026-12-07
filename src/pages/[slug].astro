@@ -78,7 +78,7 @@ const crumbs = {
     <div class="container">
       <h2 class="center">Other Celebrations at LuvKush Farms</h2>
       <div class="card-grid" style="margin-top:28px">
-        {others.map((x) => <PhotoCard href={`/${x.slug}/`} src={x.photo} title={x.short} text={x.card} alt={`${x.short} at LuvKush Farms`} />)}
+        {others.map((x) => <PhotoCard href={`/${x.slug}/`} src={x.cardPhoto ?? x.photo} title={x.short} text={x.card} alt={`${x.short} at LuvKush Farms`} />)}
       </div>
     </div>
   </section>

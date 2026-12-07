@@ -3,6 +3,7 @@ export const OCCASIONS = [
   {
     slug: 'wedding-venue-noida',
     photo: '/images/ceremony-pooja.jpg',
+    cardPhoto: '/images/cottage-event-seating.jpg',
     short: 'Weddings',
     icon: '💍',
     card: 'Weddings, engagement ceremonies and family occasions.',

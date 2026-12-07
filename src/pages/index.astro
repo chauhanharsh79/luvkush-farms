@@ -108,7 +108,7 @@ const why = [
         <p class="lead">Weddings, mehndi, haldi, sangeet, sagai and birthdays, as well as private parties, family gatherings and corporate events.</p>
       </div>
       <div class="card-grid" style="margin-top:32px">
-        {OCCASIONS.map((o) => <PhotoCard href={`/${o.slug}/`} src={o.photo} title={o.short} text={o.card} alt={`${o.short} at LuvKush Farms`} />)}
+        {OCCASIONS.map((o) => <PhotoCard href={`/${o.slug}/`} src={o.cardPhoto ?? o.photo} title={o.short} text={o.card} alt={`${o.short} at LuvKush Farms`} />)}
         <a class="card card-dark" href="#book">
           <h3>Something Else?</h3>
           <p>Tell us about your occasion and we will help you plan it.</p>
