@@ -84,7 +84,7 @@ export const OCCASIONS = [
     title: 'Birthday Party Farmhouse in Noida with Swimming Pool | LuvKush Farms',
     description: "Looking for a farmhouse for a birthday party in Noida? Celebrate kids' birthdays, milestone birthdays and private parties at LuvKush Farms, Sector 135.",
     eyebrow: 'Birthday Parties',
-    h1: 'A Birthday Party Farmhouse in Noida with a Pool',
+    h1: 'A Birthday Party Farmhouse in Noida with 2 Pools',
     intro: [
       'Birthdays are meant to be celebrated with happiness, laughter and the people who matter most.',
       'If you are searching for a farmhouse for a birthday party in Noida, LuvKush Farms offers a private venue spread across 6 bigha. With 2 swimming pools, 6 bedrooms and capacity for up to 200 guests, it is suitable for different types of birthday celebrations.',
