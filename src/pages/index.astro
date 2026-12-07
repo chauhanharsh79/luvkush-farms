@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
+import PhotoCard from '../components/PhotoCard.astro';
 import Faq from '../components/Faq.astro';
 import MapSection from '../components/MapSection.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { SITE, HIGHLIGHTS, FAQS, waLink } from '../data/site.js';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, HIGHLIGHTS, FAQS, waLink, VISIT_MSG } from '../data/site.js';
 import { OCCASIONS } from '../data/occasions.js';
 
 const faqSchema = {
@@ -32,18 +34,20 @@ const HOME_GALLERY = [
   { src: '/images/haldi-backdrop.jpg', alt: 'Haldi ceremony setup on the lawn' },
   { src: '/images/lawn-night-lights.jpg', alt: 'Lawn lit up for an evening celebration' },
 ];
+const FARMHOUSE = [
+  { src: '/images/lawn-wide.jpg', title: 'Open Lawns', text: '6 bigha of green lawns and gardens for your function.' },
+  { src: '/images/cottage-two-storey.jpg', title: '2 Cottage Houses', text: 'Separate cottages for families and guests, with a machan.' },
+  { src: '/images/bedroom-rose.jpg', title: '6 Bedrooms', text: 'Air-conditioned rooms for guests who stay over.' },
+  { src: '/images/pool-main-night.jpg', title: '2 Swimming Pools', text: 'Poolside celebrations and leisure time.' },
+];
 const why = [
-  'Spacious 6-bigha farmhouse',
+  'Spacious 6-bigha private farmhouse',
   'Capacity for up to 200 guests',
-  '2 cottage houses',
-  '6 bedrooms for accommodation',
-  '2 swimming pools',
-  'A raised machan with open views',
+  '2 cottage houses and 6 bedrooms',
+  '2 swimming pools and a machan',
   '3 gates and ample parking',
-  'Private farmhouse environment',
-  'Suitable for many types of celebrations',
-  'Located in Sector 135, Noida',
-  'Welcomes enquiries from across Delhi NCR',
+  'Complete privacy for your family and guests',
+  'Located in Sector 135, Noida, welcoming guests from across Delhi NCR',
 ];
 ---
 <Base
@@ -58,12 +62,12 @@ const why = [
     ))}
     <div class="slider-shade"></div>
     <div class="container slider-text">
-      <span class="eyebrow">Green Beauty Farms · Sector 135 · Noida</span>
-      <h1>LuvKush Farms</h1>
-      <p class="slider-tag">Your Private Celebration Destination in Noida</p>
+      <span class="eyebrow">LuvKush Farms · Sector 135, Noida</span>
+      <h1>A Private Celebration Destination in Noida</h1>
+      <p class="slider-tag">Weddings, pre-wedding celebrations, birthdays and private events across 6 bigha of beautiful farmhouse space.</p>
       <div class="btn-row">
-        <a class="btn btn-gold" href="/contact/">Plan Your Celebration</a>
-        <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener">💬 Enquire on WhatsApp</a>
+        <a class="btn btn-gold btn-lg" href="#book">Plan Your Celebration</a>
+        <a class="btn btn-ghost" href={waLink()} target="_blank" rel="noopener"><Icon name="wa" /> WhatsApp Us</a>
       </div>
     </div>
     <div class="slider-dots">
@@ -79,7 +83,7 @@ const why = [
 
   <section class="section">
     <div class="container center" style="max-width:820px">
-      <span class="eyebrow">Welcome</span>
+      <span class="eyebrow">Experience LuvKush Farms</span>
       <h2>Welcome to LuvKush Farms</h2>
       <hr class="divider" />
       <p class="lead">Some occasions deserve more than an ordinary venue. They deserve space, privacy and beautiful memories.</p>
@@ -91,7 +95,6 @@ const why = [
       </div>
       <div class="center btn-row" style="margin-top:28px">
         <a class="btn btn-green" href="/gallery/">View Full Gallery</a>
-        <a class="btn btn-outline" href="/farmhouse-facilities/" style="color:var(--green-700)">Explore the Farmhouse</a>
       </div>
     </div>
   </section>
@@ -99,18 +102,18 @@ const why = [
   <section class="section alt">
     <div class="container">
       <div class="center">
-        <span class="eyebrow">The LuvKush Farms Experience</span>
-        <h2>Space, Comfort & Privacy</h2>
+        <span class="eyebrow">Celebrations</span>
+        <h2>Celebrate Every Occasion</h2>
         <hr class="divider" />
+        <p class="lead">Weddings, mehndi, haldi, sangeet, sagai and birthdays, as well as private parties, family gatherings and corporate events.</p>
       </div>
-      <div class="grid grid-4" style="margin-top:32px">
-        {HIGHLIGHTS.map((h) => (
-          <div class="card">
-            <div class="ico" style="font-family:var(--serif);color:var(--gold);font-size:2rem;font-weight:700">{h.value} <small style="font-size:1rem">{h.unit}</small></div>
-            <h3>{h.label}</h3>
-            <p>{h.text}</p>
-          </div>
-        ))}
+      <div class="card-grid" style="margin-top:32px">
+        {OCCASIONS.map((o) => <PhotoCard href={`/${o.slug}/`} src={o.photo} title={o.short} text={o.card} alt={`${o.short} at LuvKush Farms`} />)}
+        <a class="card card-dark" href="#book">
+          <h3>Something Else?</h3>
+          <p>Tell us about your occasion and we will help you plan it.</p>
+          <span class="more">Enquire now →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -118,27 +121,14 @@ const why = [
   <section class="section">
     <div class="container">
       <div class="center">
-        <span class="eyebrow">Celebrations</span>
-        <h2>A Venue for Every Celebration</h2>
+        <span class="eyebrow">The Farmhouse</span>
+        <h2>Lawns, Cottages, Rooms & Pools</h2>
         <hr class="divider" />
-        <p class="lead">From wedding functions to birthdays, private parties and family stays.</p>
       </div>
-      <div class="grid grid-3" style="margin-top:32px">
-        {OCCASIONS.map((o) => (
-          <a class="card" href={`/${o.slug}/`}>
-            <div class="ico">{o.icon}</div>
-            <h3>{o.short}</h3>
-            <p>{o.card}</p>
-            <span class="more">Learn more →</span>
-          </a>
-        ))}
-        <a class="card" href="/contact/" style="background:var(--green-700);border-color:var(--green-700)">
-          <div class="ico">✨</div>
-          <h3 style="color:#fff">Something Else?</h3>
-          <p style="color:#d4e1d8">Tell us about your occasion and we will help you plan it.</p>
-          <span class="more">Enquire now →</span>
-        </a>
+      <div class="card-grid card-grid-4" style="margin-top:32px">
+        {FARMHOUSE.map((f) => <PhotoCard href="/farmhouse-facilities/" src={f.src} title={f.title} text={f.text} />)}
       </div>
+      <div class="center" style="margin-top:28px"><a class="btn btn-line" href="/farmhouse-facilities/">See All Facilities</a></div>
     </div>
   </section>
 
@@ -148,17 +138,16 @@ const why = [
         <span class="eyebrow">Why LuvKush Farms</span>
         <h2>Why Choose LuvKush Farms?</h2>
         <hr class="divider" />
-        <ul class="checklist" style="color:#eef3ef">
+        <ul class="checklist">
           {why.map((w) => <li><b style="color:#fff">{w}</b></li>)}
         </ul>
       </div>
       <div class="grid grid-2">
-        <Photo src="/images/haldi-backdrop.jpg" alt="Haldi ceremony backdrop on the lawn at LuvKush Farms" variant="tall" />
+        <Photo src="/images/cottage-main-day.jpg" alt="Cottage house and lawns in daylight" variant="tall" />
         <Photo src="/images/entrance-gate.jpg" alt="Private entrance gate of LuvKush Farms" variant="tall" />
       </div>
     </div>
   </section>
-
 
   <MapSection />
 
@@ -173,7 +162,23 @@ const why = [
     </div>
   </section>
 
-  <CtaBand />
+  <section class="section alt" id="book">
+    <div class="container split" style="align-items:start">
+      <div>
+        <span class="eyebrow">Book Your Celebration</span>
+        <h2>Check Your Date</h2>
+        <hr class="divider" />
+        <p class="lead">Tell us your occasion, date and guest count and we will confirm availability on WhatsApp.</p>
+        <div class="contact-list">
+          <a href={`tel:${SITE.phoneRaw}`}><Icon name="phone" size={20} /> <span><b>Call us</b>{SITE.phone}</span></a>
+          <a href={waLink()} target="_blank" rel="noopener"><Icon name="wa" size={20} /> <span><b>WhatsApp</b>Quickest way to check availability</span></a>
+          <a href={waLink(VISIT_MSG)} target="_blank" rel="noopener"><Icon name="calendar" size={20} /> <span><b>Schedule a property visit</b>Come and see the farmhouse before you book</span></a>
+          <a href="#location"><Icon name="pin" size={20} /> <span><b>Visit us</b>{SITE.address}</span></a>
+        </div>
+      </div>
+      <EnquiryForm />
+    </div>
+  </section>
 </Base>
 
 <script>

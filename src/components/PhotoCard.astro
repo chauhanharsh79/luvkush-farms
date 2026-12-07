@@ -1,0 +1,13 @@
+---
+// Large photographic card: photo with title + short text over a soft shade.
+interface Props { href: string; src: string; title: string; text?: string; alt?: string; }
+const { href, src, title, text, alt } = Astro.props;
+---
+<a class="photo-card" href={href}>
+  <img src={src} alt={alt ?? title} loading="lazy" decoding="async" />
+  <div class="photo-card-body">
+    <h3>{title}</h3>
+    {text && <p>{text}</p>}
+    <span class="more">Explore →</span>
+  </div>
+</a>

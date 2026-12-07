@@ -1,36 +1,32 @@
 ---
-import { SITE, EVENT_TYPES } from '../data/site.js';
+import { SITE, EVENT_TYPES, waLink, VISIT_MSG } from '../data/site.js';
+import Icon from './Icon.astro';
 interface Props { preset?: string; }
 const { preset } = Astro.props;
 ---
 <form class="form" id="enquiry" data-wa={SITE.whatsapp} novalidate>
-  <h3>Booking Enquiry</h3>
-  <p class="form-note" style="margin-top:0">Fill this in and tap send. It opens WhatsApp with your details ready to send to us.</p>
+  <h3>Let's Plan Your Celebration</h3>
+  <p class="form-note" style="margin-top:0">Share a few details and tap <b>Check Availability</b>. WhatsApp opens with your details ready to send.</p>
   <div class="form-grid">
     <div class="field"><label for="f-name">Name *</label><input id="f-name" name="Name" required autocomplete="name" /></div>
     <div class="field"><label for="f-phone">Phone Number *</label><input id="f-phone" name="Phone" type="tel" required autocomplete="tel" inputmode="tel" /></div>
-    <div class="field"><label for="f-email">Email Address</label><input id="f-email" name="Email" type="email" autocomplete="email" /></div>
-    <div class="field">
-      <label for="f-event">Event Type *</label>
-      <select id="f-event" name="Event Type" required>
+    <div class="field full">
+      <label for="f-event">Occasion *</label>
+      <select id="f-event" name="Occasion" required>
         <option value="">Select an occasion</option>
         {EVENT_TYPES.map((e) => <option selected={e === preset}>{e}</option>)}
       </select>
     </div>
-    <div class="field"><label for="f-date">Preferred Event Date</label><input id="f-date" name="Preferred Date" type="date" /></div>
-    <div class="field"><label for="f-guests">Expected Number of Guests</label><input id="f-guests" name="Guests" type="number" min="1" max="1000" inputmode="numeric" /></div>
-    <div class="field"><label for="f-days">Number of Days Required</label><input id="f-days" name="Days" type="number" min="1" max="30" inputmode="numeric" /></div>
-    <div class="field">
-      <label for="f-stay">Accommodation Required?</label>
-      <select id="f-stay" name="Accommodation"><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select>
-    </div>
-    <div class="field full"><label for="f-notes">Additional Requirements</label><textarea id="f-notes" name="Requirements" rows="3"></textarea></div>
+    <div class="field full"><label for="f-date">Event Date</label><input id="f-date" name="Event Date" type="date" /></div>
+    <div class="field"><label for="f-guests">Expected Guests</label><input id="f-guests" name="Guests" type="number" min="1" max="1000" inputmode="numeric" /></div>
+    <div class="field"><label for="f-days">Number of Days</label><input id="f-days" name="Days" type="number" min="1" max="30" inputmode="numeric" /></div>
   </div>
-  <div class="btn-row" style="margin-top:20px">
-    <button class="btn btn-wa" type="submit">💬 Send Enquiry on WhatsApp</button>
-    <a class="btn btn-outline" href={`tel:${SITE.phoneRaw}`} style="color:var(--green-700)">📞 Or call {SITE.phone}</a>
+  <div class="btn-row" style="margin-top:22px">
+    <button class="btn btn-gold" type="submit"><Icon name="calendar" /> Check Availability</button>
+    <a class="btn btn-line" href={waLink(VISIT_MSG)} target="_blank" rel="noopener">Schedule a Property Visit</a>
   </div>
-  <p class="form-note" id="enquiry-err" role="alert" hidden style="color:#b3261e">Please enter your name, phone number and event type.</p>
+  <p class="form-note">Prefer to talk? Call <a href={`tel:${SITE.phoneRaw}`}>{SITE.phone}</a>.</p>
+  <p class="form-note" id="enquiry-err" role="alert" hidden style="color:#b3261e">Please enter your name, phone number and occasion.</p>
 </form>
 
 <script>
@@ -40,12 +36,11 @@ const { preset } = Astro.props;
     const err = document.getElementById('enquiry-err');
     if (!form.checkValidity()) { if (err) err.hidden = false; return; }
     if (err) err.hidden = true;
-    const lines = ['Hi LuvKush Farms, I would like to enquire about a booking.', ''];
+    const lines = ['Hi LuvKush Farms, I would like to check availability.', ''];
     new FormData(form).forEach((v, k) => {
       const val = String(v).trim();
       if (val) lines.push(`${k}: ${val}`);
     });
-    const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
-    window.open(url, '_blank', 'noopener');
+    window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
   });
 </script>

@@ -132,7 +132,7 @@ export const OCCASIONS = [
   },
   {
     slug: 'family-gatherings',
-    photo: '/images/suite-lounge.jpg',
+    photo: '/images/cottage-two-storey.jpg',
     short: 'Family Gatherings',
     icon: '🏡',
     card: 'Time together in a private farmhouse with 6 bedrooms and 2 pools.',

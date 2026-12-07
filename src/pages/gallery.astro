@@ -3,62 +3,104 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 
-const photos = [
-  { src: '/images/cottage-main-day.jpg', alt: 'Cottage house and lawns in daylight' },
-  { src: '/images/cottage-two-storey.jpg', alt: 'Two-storey cottage house' },
-  { src: '/images/lawn-wide.jpg', alt: 'Wide open lawns of the 6-bigha property' },
-  { src: '/images/garden-path.jpg', alt: 'Garden path through the farm' },
-  { src: '/images/cottage-deck.jpg', alt: 'Cottage house with deck' },
-  { src: '/images/patio-cottage.jpg', alt: 'Patio overlooking the lawn' },
-  { src: '/images/lawn-garden.jpg', alt: 'Lawn and garden seating area' },
-  { src: '/images/lawn-gate-day.jpg', alt: 'Lawn with one of the three gates' },
-  { src: '/images/cottage-evening.jpg', alt: 'Cottage house lit up in the evening' },
-  { src: '/images/farmhouse-night-wide.jpg', alt: 'LuvKush Farms lit up at night' },
-  { src: '/images/pool-main-night.jpg', alt: 'Main swimming pool at night' },
-  { src: '/images/pool-small-night.jpg', alt: 'Second pool beside the lawn' },
-  { src: '/images/farmhouse-night.jpg', alt: 'Farmhouse cottage at night' },
-  { src: '/images/farmhouse-lawn.jpg', alt: 'The open lawns and farmhouse' },
-  { src: '/images/lawn-gate.jpg', alt: 'Lawn and private entrance' },
-  { src: '/images/lawn-night-lights.jpg', alt: 'Lawn with fairy lights for an evening celebration' },
-  { src: '/images/banquet-hall-3.jpg', alt: 'Indoor hall with chandeliers' },
-  { src: '/images/banquet-hall-lounge.jpg', alt: 'Indoor hall with lounge seating' },
-  { src: '/images/banquet-hall.jpg', alt: 'Indoor hall' },
-  { src: '/images/banquet-hall-2.jpg', alt: 'Indoor hall at LuvKush Farms' },
-  { src: '/images/haldi-backdrop.jpg', alt: 'Haldi ceremony backdrop on the lawn' },
-  { src: '/images/ceremony-pooja.jpg', alt: 'Traditional ceremony at LuvKush Farms' },
-  { src: '/images/ceremony-hall.jpg', alt: 'Family celebration at LuvKush Farms' },
-  { src: '/images/bedroom-rose.jpg', alt: 'Air-conditioned bedroom' },
-  { src: '/images/twin-room.jpg', alt: 'Twin-bed room' },
-  { src: '/images/bedroom-floral.jpg', alt: 'Bedroom with seating' },
-  { src: '/images/bedroom-grey.jpg', alt: 'Bedroom' },
-  { src: '/images/bedroom-grey-2.jpg', alt: 'Bedroom with seating corner' },
-  { src: '/images/suite-room.jpg', alt: 'Suite with lounge seating' },
-  { src: '/images/suite-lounge.jpg', alt: 'Lounge area' },
-  { src: '/images/suite-lounge-2.jpg', alt: 'Lounge seating' },
-  { src: '/images/courtyard.jpg', alt: 'Courtyard between the cottages' },
-  { src: '/images/entrance-gate.jpg', alt: 'Private entrance gate' },
+const SECTIONS = [
+  {
+    id: 'farmhouse', title: 'Farmhouse & Lawns',
+    photos: [
+      ['cottage-main-day', 'Cottage house and lawns in daylight'],
+      ['lawn-wide', 'Wide open lawns of the 6-bigha property'],
+      ['farmhouse-lawn', 'The open lawns and farmhouse'],
+      ['lawn-garden', 'Lawn and garden seating area'],
+      ['garden-path', 'Garden path through the farm'],
+      ['patio-cottage', 'Patio overlooking the lawn'],
+      ['lawn-gate-day', 'Lawn with one of the three gates'],
+      ['lawn-gate', 'Lawn and private entrance'],
+      ['entrance-gate', 'Private entrance gate'],
+      ['courtyard', 'Courtyard between the cottages'],
+    ],
+  },
+  {
+    id: 'pools', title: 'Swimming Pools',
+    photos: [
+      ['pool-main-night', 'Main swimming pool at night'],
+      ['pool-small-night', 'Second pool beside the lawn'],
+    ],
+  },
+  {
+    id: 'cottages', title: 'Cottages & Bedrooms',
+    photos: [
+      ['cottage-two-storey', 'Two-storey cottage house'],
+      ['cottage-deck', 'Cottage house with deck'],
+      ['bedroom-rose', 'Air-conditioned bedroom'],
+      ['twin-room', 'Twin-bed room'],
+      ['bedroom-floral', 'Bedroom with seating'],
+      ['bedroom-grey', 'Bedroom'],
+      ['bedroom-grey-2', 'Bedroom with seating corner'],
+      ['suite-room', 'Suite with lounge seating'],
+      ['suite-lounge', 'Lounge area'],
+      ['suite-lounge-2', 'Lounge seating'],
+    ],
+  },
+  {
+    id: 'events', title: 'Haldi & Event Setups',
+    photos: [
+      ['haldi-backdrop', 'Haldi ceremony backdrop on the lawn'],
+      ['ceremony-pooja', 'Traditional ceremony at LuvKush Farms'],
+      ['ceremony-hall', 'Family celebration at LuvKush Farms'],
+    ],
+  },
+  {
+    id: 'evening', title: 'Evening Lighting',
+    photos: [
+      ['farmhouse-night-wide', 'LuvKush Farms lit up at night'],
+      ['farmhouse-night', 'Cottage house at night'],
+      ['cottage-evening', 'Cottage house lit up in the evening'],
+      ['lawn-night-lights', 'Lawn with fairy lights for an evening celebration'],
+    ],
+  },
+  {
+    id: 'indoor', title: 'Indoor Hall',
+    photos: [
+      ['banquet-hall-3', 'Indoor hall with chandeliers'],
+      ['banquet-hall-lounge', 'Indoor hall with lounge seating'],
+      ['banquet-hall', 'Indoor hall'],
+      ['banquet-hall-2', 'Indoor hall at LuvKush Farms'],
+    ],
+  },
 ];
 ---
 <Base
   title="Gallery | LuvKush Farms, Sector 135 Noida"
-  description="Photos of LuvKush Farms in Sector 135, Noida: 2 cottage houses, 2 swimming pools, lawns, bedrooms and celebration setups at our 6-bigha private farmhouse."
+  description="Photos of LuvKush Farms in Sector 135, Noida: lawns, 2 cottage houses, 2 swimming pools, bedrooms, haldi setups, evening lighting and the indoor hall."
 >
   <section class="hero page-hero has-photo" style="background-image:url('/images/lawn-wide.jpg')">
     <div class="container">
       <div class="breadcrumbs"><a href="/">Home</a> / Gallery</div>
       <span class="eyebrow">Gallery</span>
       <h1>Explore LuvKush Farms</h1>
-      <p class="lead">The pools, lawns, bedrooms and celebrations at our private farmhouse.</p>
+      <p class="lead">Real photographs of the lawns, cottages, pools, rooms and celebrations at our private farmhouse.</p>
     </div>
   </section>
 
-  <section class="section">
+  <nav class="gallery-nav" aria-label="Gallery sections">
     <div class="container">
-      <div class="grid grid-3">
-        {photos.map((p) => <a href={p.src} target="_blank" rel="noopener"><Photo src={p.src} alt={p.alt} /></a>)}
-      </div>
+      {SECTIONS.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
     </div>
-  </section>
+  </nav>
 
-  <CtaBand title="Want to See It in Person?" text="Call or WhatsApp us to arrange a visit to the farmhouse." />
+  {SECTIONS.map((s, i) => (
+    <section class={`section gallery-section${i % 2 ? ' alt' : ''}`} id={s.id}>
+      <div class="container">
+        <h2>{s.title}</h2>
+        <hr class="divider" />
+        <div class="grid grid-3">
+          {s.photos.map(([f, alt]) => (
+            <a href={`/images/${f}.jpg`} target="_blank" rel="noopener"><Photo src={`/images/${f}.jpg`} alt={alt} /></a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CtaBand title="Want to See It in Person?" text="Schedule a visit to the farmhouse, or check availability for your date." />
 </Base>

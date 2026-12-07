@@ -1,14 +1,13 @@
 ---
-import { SITE, waLink } from '../data/site.js';
+import { SITE, waLink, VISIT_MSG } from '../data/site.js';
+import Icon from './Icon.astro';
 interface Props { title?: string; text?: string; event?: string; }
 const {
   title = "Let's Plan Your Celebration",
-  text = 'Share your date, occasion and guest count. We will get back to you with availability.',
+  text = 'Share your date, occasion and guest count and we will confirm availability. Or come and see the property first.',
   event,
 } = Astro.props;
-const msg = event
-  ? `Hi LuvKush Farms, I would like to enquire about a ${event}.`
-  : undefined;
+const msg = event ? `Hi LuvKush Farms, I would like to check availability for a ${event}.` : 'Hi LuvKush Farms, I would like to check availability.';
 ---
 <section class="section">
   <div class="container">
@@ -18,8 +17,9 @@ const msg = event
         <p>{text}</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-wa" href={waLink(msg)} target="_blank" rel="noopener">💬 WhatsApp Us</a>
-        <a class="btn btn-outline" href={`tel:${SITE.phoneRaw}`}>📞 Call {SITE.phone}</a>
+        <a class="btn btn-gold" href={waLink(msg)} target="_blank" rel="noopener"><Icon name="calendar" /> Check Availability</a>
+        <a class="btn btn-ghost" href={waLink(VISIT_MSG)} target="_blank" rel="noopener">Schedule a Property Visit</a>
+        <a class="btn btn-ghost" href={`tel:${SITE.phoneRaw}`}><Icon name="phone" /> {SITE.phone}</a>
       </div>
     </div>
   </div>

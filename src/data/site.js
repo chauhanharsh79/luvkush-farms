@@ -14,6 +14,8 @@ export const SITE = {
 export const waLink = (text = 'Hi LuvKush Farms, I would like to enquire about booking the farmhouse.') =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 
+export const VISIT_MSG = 'Hi LuvKush Farms, I would like to schedule a visit to see the property.';
+
 export const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapsQuery)}&z=15&output=embed`;
 export const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SITE.mapsQuery)}`;
 
@@ -50,12 +52,11 @@ export const NAV = [
 
 export const EVENT_TYPES = [
   'Wedding / Marriage Function',
-  'Engagement / Sagai',
+  'Sagai / Engagement',
   'Mehndi',
   'Haldi',
   'Sangeet',
   'Birthday Party',
-  'Anniversary',
   'Private Party',
   'Family Gathering / Stay',
   'Corporate Event',
