@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { HIGHLIGHTS, waLink } from '../data/site.js';
+import { OCCASIONS } from '../data/occasions.js';
+
+export function getStaticPaths() {
+  return OCCASIONS.map((o) => ({ params: { slug: o.slug }, props: { o } }));
+}
+const { o } = Astro.props;
+const others = OCCASIONS.filter((x) => x.slug !== o.slug);
+const crumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://luvkushfarms.com/' },
+    { '@type': 'ListItem', position: 2, name: o.eyebrow, item: `https://luvkushfarms.com/${o.slug}/` },
+  ],
+};
+---
+<Base title={o.title} description={o.description} schema={[crumbs]}>
+  <section class="hero page-hero">
+    <div class="hero-pattern"></div>
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> / {o.eyebrow}</div>
+      <span class="eyebrow">{o.eyebrow}</span>
+      <h1>{o.h1}</h1>
+      <p class="lead">{o.intro[0]}</p>
+      <div class="btn-row" style="margin-top:24px">
+        <a class="btn btn-gold" href="#enquire">{o.cta}</a>
+        <a class="btn btn-wa" href={waLink(`Hi LuvKush Farms, I would like to enquire about a ${o.event}.`)} target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        {o.intro.slice(1).map((p) => <p class="lead" style="color:var(--ink)">{p}</p>)}
+        <h2 style="margin-top:1.2em">{o.listTitle}</h2>
+        <hr class="divider" />
+        <ul class="checklist">
+          {o.items.map(([t, d]) => <li><b>{t}</b>{d && <span>{d}</span>}</li>)}
+        </ul>
+      </div>
+      <Photo alt={`${o.short} at LuvKush Farms`} icon={o.icon} variant="tall" tone="green" />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="grid grid-4">
+        {HIGHLIGHTS.map((h) => (
+          <div class="card center">
+            <div style="font-family:var(--serif);color:var(--green-700);font-size:2rem;font-weight:700;line-height:1">{h.value}</div>
+            <div class="eyebrow" style="margin:6px 0 0">{h.unit}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="enquire">
+    <div class="container" style="max-width:880px">
+      <div class="center" style="margin-bottom:28px">
+        <span class="eyebrow">Enquire</span>
+        <h2>{o.cta}</h2>
+        <hr class="divider" />
+      </div>
+      <EnquiryForm preset={o.event} />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <h2 class="center">Other Celebrations at LuvKush Farms</h2>
+      <div class="grid grid-3" style="margin-top:28px">
+        {others.map((x) => (
+          <a class="card" href={`/${x.slug}/`}>
+            <div class="ico">{x.icon}</div>
+            <h3>{x.short}</h3>
+            <p>{x.card}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand event={o.event} />
+</Base>

@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Faq from '../components/Faq.astro';
+import MapSection from '../components/MapSection.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, HIGHLIGHTS, FAQS, waLink } from '../data/site.js';
+import { OCCASIONS } from '../data/occasions.js';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const why = [
+  'Spacious 6-bigha farmhouse',
+  'Capacity for up to 200 guests',
+  '7 bedrooms for accommodation',
+  'Swimming pool',
+  'Private farmhouse environment',
+  'Suitable for many types of celebrations',
+  'Located in Sector 135, Noida',
+  'Welcomes enquiries from across Delhi NCR',
+];
+---
+<Base
+  title="LuvKush Farms | Luxury Farmhouse for Parties & Weddings in Noida"
+  description="Looking for a farmhouse in Noida for weddings, birthday parties, mehndi, sangeet or private events? Discover LuvKush Farms, a 6-bigha private farmhouse with pool and 7 bedrooms in Sector 135, Noida."
+  schema={[faqSchema]}
+>
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="container">
+      <span class="eyebrow">Green Beauty Farms · Sector 135 · Noida</span>
+      <h1>Your Private Celebration Destination in Noida</h1>
+      <p class="lead">Celebrate weddings, parties and special occasions in a beautiful private farmhouse. Some occasions deserve more than an ordinary venue. They deserve space, privacy and beautiful memories.</p>
+      <div class="btn-row" style="margin-top:28px">
+        <a class="btn btn-gold" href="/contact/">Plan Your Celebration</a>
+        <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener">💬 Enquire on WhatsApp</a>
+        <a class="btn btn-outline" href="/farmhouse-facilities/">Explore the Farmhouse</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="stats">
+      {HIGHLIGHTS.map((h) => <div class="stat"><b>{h.value}</b><span>{h.unit}</span></div>)}
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Welcome</span>
+        <h2>Welcome to LuvKush Farms</h2>
+        <hr class="divider" />
+        <p>LuvKush Farms is a spacious 6-bigha private farmhouse at Green Beauty Farms, Sector 135, Noida. With a swimming pool, 7 bedrooms and capacity for up to 200 guests, it is a venue for memorable celebrations, from wedding functions and sangeet nights to birthday parties and family gatherings.</p>
+        <p>Bring your family and friends together and celebrate your special occasions in your own private space.</p>
+        <div class="btn-row" style="margin-top:20px">
+          <a class="btn btn-green" href="/about-us/">About LuvKush Farms</a>
+        </div>
+      </div>
+      <Photo alt="Aerial view of LuvKush Farms" icon="🌳" tone="green" />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">The LuvKush Farms Experience</span>
+        <h2>Space, Comfort & Privacy</h2>
+        <hr class="divider" />
+      </div>
+      <div class="grid grid-4" style="margin-top:32px">
+        {HIGHLIGHTS.map((h) => (
+          <div class="card">
+            <div class="ico" style="font-family:var(--serif);color:var(--gold);font-size:2rem;font-weight:700">{h.value} <small style="font-size:1rem">{h.unit}</small></div>
+            <h3>{h.label}</h3>
+            <p>{h.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">Celebrations</span>
+        <h2>A Venue for Every Celebration</h2>
+        <hr class="divider" />
+        <p class="lead">From wedding functions to birthdays, private parties and family stays.</p>
+      </div>
+      <div class="grid grid-3" style="margin-top:32px">
+        {OCCASIONS.map((o) => (
+          <a class="card" href={`/${o.slug}/`}>
+            <div class="ico">{o.icon}</div>
+            <h3>{o.short}</h3>
+            <p>{o.card}</p>
+            <span class="more">Learn more →</span>
+          </a>
+        ))}
+        <a class="card" href="/contact/" style="background:var(--green-700);border-color:var(--green-700)">
+          <div class="ico">✨</div>
+          <h3 style="color:#fff">Something Else?</h3>
+          <p style="color:#d4e1d8">Tell us about your occasion and we will help you plan it.</p>
+          <span class="more">Enquire now →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Why LuvKush Farms</span>
+        <h2>Why Choose LuvKush Farms?</h2>
+        <hr class="divider" />
+        <ul class="checklist" style="color:#eef3ef">
+          {why.map((w) => <li><b style="color:#fff">{w}</b></li>)}
+        </ul>
+      </div>
+      <div class="grid grid-2">
+        <Photo alt="Swimming pool" icon="🏊" variant="tall" />
+        <Photo alt="Lawns & event space" icon="🌿" variant="tall" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">Gallery</span>
+        <h2>Explore the Property</h2>
+        <hr class="divider" />
+      </div>
+      <div class="grid grid-3" style="margin-top:32px">
+        <Photo alt="Swimming pool" icon="🏊" />
+        <Photo alt="Bedrooms" icon="🛏️" tone="green" />
+        <Photo alt="Evening celebrations" icon="✨" />
+      </div>
+      <div class="center" style="margin-top:28px"><a class="btn btn-green" href="/gallery/">View Gallery</a></div>
+    </div>
+  </section>
+
+  <MapSection />
+
+  <section class="section">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">FAQs</span>
+        <h2>Frequently Asked Questions</h2>
+        <hr class="divider" />
+      </div>
+      <div style="margin-top:28px"><Faq faqs={FAQS} /></div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

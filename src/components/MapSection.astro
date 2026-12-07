@@ -1,0 +1,23 @@
+---
+import { SITE, mapEmbed, directions } from '../data/site.js';
+---
+<section class="section alt" id="location">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">Location</span>
+      <h2>Find Us in Sector 135, Noida</h2>
+      <hr class="divider" />
+      <p class="lead">Located at Green Beauty Farms, Sector 135, Noida, LuvKush Farms welcomes guests from Noida, Greater Noida, Delhi, Ghaziabad, Faridabad and surrounding NCR locations.</p>
+      <div class="areas">
+        <span>Noida</span><span>Greater Noida</span><span>Delhi</span><span>Ghaziabad</span><span>Faridabad</span><span>Delhi NCR</span>
+      </div>
+      <div class="btn-row" style="margin-top:26px">
+        <a class="btn btn-green" href={directions} target="_blank" rel="noopener">📍 Get Directions</a>
+        <a class="btn btn-outline" href={SITE.mapsShare} target="_blank" rel="noopener">View on Google</a>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <iframe src={mapEmbed} title="Map showing LuvKush Farms, Sector 135, Noida" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>

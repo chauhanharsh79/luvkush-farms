@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+// Replace placeholders by adding images to /public/images/ and setting `src`.
+const photos = [
+  { alt: 'Aerial view of the farmhouse', icon: '🌳', tone: 'green' },
+  { alt: 'Swimming pool', icon: '🏊' },
+  { alt: 'Lawns & open spaces', icon: '🌿' },
+  { alt: 'Bedrooms', icon: '🛏️', tone: 'green' },
+  { alt: 'Wedding & event setups', icon: '💍' },
+  { alt: 'Mehndi & haldi decor', icon: '🌼' },
+  { alt: 'Birthday celebrations', icon: '🎂', tone: 'green' },
+  { alt: 'Poolside parties', icon: '🥂' },
+  { alt: 'Evening lighting', icon: '✨' },
+];
+---
+<Base
+  title="Gallery | LuvKush Farms, Sector 135 Noida"
+  description="Photos of LuvKush Farms in Sector 135, Noida: the swimming pool, lawns, bedrooms and celebration setups at our 6-bigha private farmhouse."
+>
+  <section class="hero page-hero">
+    <div class="hero-pattern"></div>
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> / Gallery</div>
+      <span class="eyebrow">Gallery</span>
+      <h1>Explore LuvKush Farms</h1>
+      <p class="lead">The pool, lawns, bedrooms and celebrations at our private farmhouse.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        {photos.map((p) => <Photo alt={p.alt} icon={p.icon} tone={p.tone as any} src={(p as any).src} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Want to See It in Person?" text="Call or WhatsApp us to arrange a visit to the farmhouse." />
+</Base>

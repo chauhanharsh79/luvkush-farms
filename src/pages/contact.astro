@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import MapSection from '../components/MapSection.astro';
+import { SITE, waLink, directions } from '../data/site.js';
+---
+<Base
+  title="Contact LuvKush Farms | Book a Farmhouse in Sector 135 Noida"
+  description="Contact LuvKush Farms to enquire about wedding functions, birthday parties, private celebrations and farmhouse bookings in Sector 135, Noida."
+>
+  <section class="hero page-hero">
+    <div class="hero-pattern"></div>
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> / Contact</div>
+      <span class="eyebrow">Contact & Booking</span>
+      <h1>Let's Plan Your Celebration!</h1>
+      <p class="lead">Have a wedding function, birthday party or special occasion coming up? Share your requirements and let us help you plan your next celebration.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split" style="align-items:start">
+      <EnquiryForm />
+      <div>
+        <h2>Get in Touch</h2>
+        <hr class="divider" />
+        <div class="grid" style="gap:14px">
+          <a class="card" href={`tel:${SITE.phoneRaw}`}>
+            <h3>📞 Call Us</h3>
+            <p>{SITE.phone}</p>
+          </a>
+          <a class="card" href={waLink()} target="_blank" rel="noopener">
+            <h3>💬 WhatsApp</h3>
+            <p>{SITE.phone}: quickest way to check availability</p>
+          </a>
+          <a class="card" href={directions} target="_blank" rel="noopener">
+            <h3>📍 Visit Us</h3>
+            <p>{SITE.address}</p>
+          </a>
+          <div class="card" style="background:var(--ivory-2)">
+            <h3>The Property</h3>
+            <p>6 Bigha Property · 7 Bedrooms · Swimming Pool · Event Capacity: Up to 200 Guests</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <MapSection />
+</Base>

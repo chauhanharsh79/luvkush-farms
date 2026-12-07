@@ -1,0 +1,17 @@
+---
+// Shows a real photo when `src` is given; otherwise a labelled placeholder.
+// Drop real images into /public/images/ and pass src="/images/<file>.jpg".
+interface Props { src?: string; alt: string; icon?: string; variant?: 'tall' | 'wide'; tone?: 'green'; }
+const { src, alt, icon = '📷', variant, tone } = Astro.props;
+const cls = ['photo', variant, !src && 'ph', !src && tone].filter(Boolean).join(' ');
+---
+<div class={cls}>
+  {src ? (
+    <img src={src} alt={alt} loading="lazy" decoding="async" />
+  ) : (
+    <div class="ph-inner" role="img" aria-label={alt}>
+      <span class="ph-icon">{icon}</span>
+      <span class="ph-label">{alt}</span>
+    </div>
+  )}
+</div>

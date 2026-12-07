@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { HIGHLIGHTS } from '../data/site.js';
+---
+<Base
+  title="About LuvKush Farms | Private Farmhouse in Sector 135 Noida"
+  description="Discover LuvKush Farms, a spacious 6-bigha private farmhouse in Sector 135, Noida, featuring 7 bedrooms, swimming pool and capacity for 200 guests."
+>
+  <section class="hero page-hero">
+    <div class="hero-pattern"></div>
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> / About</div>
+      <span class="eyebrow">About Us</span>
+      <h1>About LuvKush Farms</h1>
+      <p class="lead">A private farmhouse where families and friends come together to celebrate.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>Space, Comfort and Privacy</h2>
+        <hr class="divider" />
+        <p class="lead" style="color:var(--ink)">Welcome to LuvKush Farms. Located at Green Beauty Farms, Sector 135, Noida, the property offers a spacious setting for celebrations, family gatherings, wedding functions and private events.</p>
+        <p>With accommodation across 7 bedrooms, a swimming pool and capacity for up to 200 guests, the farmhouse brings together space, comfort and privacy.</p>
+        <p>Our aim is to provide a venue where families and friends can come together to celebrate their most important occasions.</p>
+        <div class="btn-row" style="margin-top:20px">
+          <a class="btn btn-green" href="/farmhouse-facilities/">See the Facilities</a>
+          <a class="btn btn-gold" href="/contact/">Contact Us</a>
+        </div>
+      </div>
+      <Photo alt="LuvKush Farms" icon="🏡" variant="tall" tone="green" />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="grid grid-4">
+        {HIGHLIGHTS.map((h) => (
+          <div class="card">
+            <div style="font-family:var(--serif);color:var(--gold);font-size:2rem;font-weight:700">{h.value} <small style="font-size:1rem">{h.unit}</small></div>
+            <h3>{h.label}</h3>
+            <p>{h.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import MapSection from '../components/MapSection.astro';
+
+const features = [
+  ['Spacious 6-Bigha Property', 'A large private farmhouse offering space for different occasions and gatherings.', '🌳'],
+  ['Swimming Pool', 'Enjoy leisure time and poolside celebrations with family and friends.', '🏊'],
+  ['7 Bedrooms', 'Accommodation for families and guests who wish to stay at the farmhouse.', '🛏️'],
+  ['Up to 200 Guests', 'Suitable for private functions, family celebrations and event gatherings.', '👥'],
+  ['Private Celebrations', 'A venue for weddings, birthdays, anniversaries, family gatherings and special occasions.', '🎉'],
+];
+---
+<Base
+  title="Farmhouse with Swimming Pool & 7 Bedrooms in Noida | LuvKush Farms"
+  description="Explore LuvKush Farms in Sector 135, Noida. A spacious 6-bigha farmhouse with swimming pool, 7 bedrooms and capacity for up to 200 guests."
+>
+  <section class="hero page-hero">
+    <div class="hero-pattern"></div>
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> / Farmhouse & Facilities</div>
+      <span class="eyebrow">Farmhouse & Facilities</span>
+      <h1>A 6-Bigha Farmhouse with a Pool & 7 Bedrooms</h1>
+      <p class="lead">Space, comfort and privacy at Green Beauty Farms, Sector 135, Noida.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {features.map(([t, d, i], idx) => (
+        <div class="split" style={`margin-bottom:${idx < features.length - 1 ? '56px' : '0'}`}>
+          <div style={idx % 2 ? 'order:2' : ''}>
+            <div style="font-size:2.2rem">{i}</div>
+            <h2>{t}</h2>
+            <hr class="divider" />
+            <p class="lead">{d}</p>
+          </div>
+          <Photo alt={t} icon={i} tone={idx % 2 ? undefined : 'green'} variant="wide" />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container center">
+      <h2>See It for Yourself</h2>
+      <p class="lead">Explore the property or ask us about availability for your date.</p>
+      <div class="btn-row" style="margin-top:20px">
+        <a class="btn btn-green" href="/gallery/">Explore the Property</a>
+        <a class="btn btn-gold" href="/contact/">Enquire About Availability</a>
+      </div>
+    </div>
+  </section>
+
+  <MapSection />
+  <CtaBand />
+</Base>
