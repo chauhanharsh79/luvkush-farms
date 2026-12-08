@@ -2,8 +2,7 @@
 export const OCCASIONS = [
   {
     slug: 'wedding-venue-noida',
-    photo: '/images/ceremony-pooja.jpg',
-    cardPhoto: '/images/cottage-event-seating.jpg',
+    photo: '/images/lawn-event-setup.jpg',
     short: 'Weddings',
     icon: '💍',
     card: 'Weddings, engagement ceremonies and family occasions.',
@@ -54,7 +53,7 @@ export const OCCASIONS = [
   },
   {
     slug: 'sangeet-engagement-party',
-    photo: '/images/banquet-hall-2.jpg',
+    photo: '/images/hall-stage-setup.jpg',
     short: 'Sangeet & Engagement',
     icon: '🎶',
     card: 'Music, dance and memorable pre-wedding celebrations.',
@@ -157,7 +156,7 @@ export const OCCASIONS = [
   },
   {
     slug: 'corporate-events',
-    photo: '/images/banquet-hall-3.jpg',
+    photo: '/images/hall-tables-setup.jpg',
     short: 'Corporate Events',
     icon: '🤝',
     card: 'Team gatherings, corporate celebrations and private business events.',
