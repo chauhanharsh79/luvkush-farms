@@ -65,6 +65,11 @@ export const EVENT_TYPES = [
   'Other',
 ];
 
+export const PRICING = [
+  { name: 'Day Party', price: '₹30,000', text: 'Book the farmhouse for your daytime party or function.', msg: 'Hi LuvKush Farms, I would like to book a Day Party (₹30,000). My date is: ' },
+  { name: 'Day + Night Party / Stay', price: '₹50,000', text: 'Celebrate through the day and night, or stay over with family and friends.', msg: 'Hi LuvKush Farms, I would like to book a Day + Night Party / Stay (₹50,000). My date is: ' },
+];
+
 export const FAQS = [
   { q: 'Where is LuvKush Farms located?', a: 'LuvKush Farms is located at Green Beauty Farms, Sector 135, Noida, Uttar Pradesh.' },
   { q: 'How large is LuvKush Farms?', a: 'LuvKush Farms is spread across approximately 6 bigha.' },
@@ -78,5 +83,6 @@ export const FAQS = [
   { q: 'Can I book the farmhouse for birthday parties?', a: 'Yes, you can enquire about birthday celebrations for children and adults.' },
   { q: 'Can I book the farmhouse for private parties?', a: 'Yes, enquiries are welcome for private parties, anniversaries, family gatherings and other occasions.' },
   { q: 'Do you accept bookings from Delhi and Greater Noida?', a: 'Yes, LuvKush Farms welcomes enquiries from Noida, Greater Noida, Delhi, Ghaziabad, Faridabad and surrounding NCR locations.' },
+  { q: 'How much does it cost to book LuvKush Farms?', a: 'A day party booking is ₹30,000 and a day plus night party or stay is ₹50,000. Call or WhatsApp us to confirm availability for your date.' },
   { q: 'How can I check availability?', a: 'Call or WhatsApp us on +91 88001 93337 with your preferred date, occasion and guest count.' },
 ];

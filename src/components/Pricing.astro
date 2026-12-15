@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { PRICING, waLink } from '../data/site.js';
+const { alt = false, offer = false } = Astro.props;
+---
+<section class={`section${alt ? ' alt' : ''}${offer ? ' offer-section' : ''}`} id="pricing">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">{offer ? 'Special Offer' : 'Booking Amount'}</span>
+      <h2>{offer ? 'Book the Whole Farmhouse' : 'Farmhouse Booking'}</h2>
+      <hr class="divider" />
+    </div>
+    <div class="price-grid">
+      {PRICING.map((p) => (
+        <div class="price-card">
+          {offer && <span class="offer-tag">Offer</span>}
+          <h3>{p.name}</h3>
+          <div class="price">{p.price}</div>
+          <p>{p.text}</p>
+          <a class="btn btn-green" href={waLink(p.msg)} target="_blank" rel="noopener"><Icon name="wa" /> Book on WhatsApp</a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

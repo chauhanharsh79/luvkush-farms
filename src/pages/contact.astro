@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import MapSection from '../components/MapSection.astro';
+import Pricing from '../components/Pricing.astro';
 import { SITE, waLink, directions } from '../data/site.js';
 ---
 <Base
@@ -46,5 +47,6 @@ import { SITE, waLink, directions } from '../data/site.js';
     </div>
   </section>
 
+  <Pricing alt />
   <MapSection />
 </Base>
